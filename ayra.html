@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Ayra – Jack Russell Terrier</title>
 
     <style>
@@ -17,13 +15,13 @@
             line-height: 1.6;
             color: #333;
             margin: 0;
-            background-color: #f9f7f2;
+            background: #f9f7f2;
         }
 
         /* HEADER */
 
         header {
-            background-color: #2c3e50;
+            background: #2c3e50;
             color: #fff;
             text-align: center;
             padding: 3rem 1rem;
@@ -37,7 +35,7 @@
 
         header p {
             color: #e67e22;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 1.1rem;
             margin-bottom: 0;
         }
@@ -59,17 +57,17 @@
             padding: 0.4rem 0.7rem;
             border-radius: 6px;
             cursor: pointer;
-            font-family: inherit;
+            font: inherit;
             font-size: 0.9rem;
-            transition: all 0.2s ease;
+            transition: 0.2s ease;
         }
 
         .language-switcher button:hover {
-            background-color: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.1);
         }
 
         .language-switcher button.active {
-            background-color: #e67e22;
+            background: #e67e22;
             border-color: #e67e22;
         }
 
@@ -82,14 +80,14 @@
         }
 
         .back-link {
-            text-decoration: none;
             color: #d35400;
             font-weight: 600;
-            transition: color 0.2s ease;
+            text-decoration: none;
         }
 
         .back-link:hover {
             color: #e67e22;
+            text-decoration: underline;
         }
 
         /* MAIN */
@@ -115,30 +113,91 @@
             margin-top: 0;
         }
 
-        /* INTRO */
+        /* KARTA AYRY */
 
-        .intro {
+        .ayra-card {
+            background: linear-gradient(135deg, #fffaf3, #fff);
+        }
+
+        .ayra-card-intro {
+            max-width: 850px;
+            margin: 0 auto 1.8rem;
             text-align: center;
-            max-width: 760px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .paw {
-            font-size: 2.5rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .intro p {
             color: #555;
             font-size: 1.05rem;
         }
 
-        /* GALLERY */
+        .ayra-facts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .ayra-fact {
+            background: #f9f7f2;
+            border-left: 4px solid #e67e22;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .ayra-fact-icon {
+            font-size: 1.5rem;
+            margin-right: 0.4rem;
+        }
+
+        .ayra-fact strong {
+            color: #2c3e50;
+        }
+
+        /* AYRA W 5 SŁOWACH */
+
+        .traits-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 2rem;
+        }
+
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .trait {
+            background: #e67e22;
+            color: #fff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* HISTORIE */
+
+        .ayra-story {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 1rem;
+        }
+
+        .story-card {
+            background: #f9f7f2;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-top: 3px solid #f0e6d2;
+        }
+
+        .story-card p {
+            margin: 0;
+        }
+
+        /* GALERIA */
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0,1fr));
             gap: 12px;
             margin-top: 1.5rem;
         }
@@ -146,11 +205,32 @@
         .gallery-item {
             position: relative;
             overflow: hidden;
+            border: 0;
+            padding: 0;
             border-radius: 8px;
-            background-color: #eee;
+            background: #eee;
             aspect-ratio: 1 / 1;
             cursor: pointer;
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+
+            /* Animacja pojawiania */
+            opacity: 0;
+            transform: translateY(24px);
+
+            transition:
+                opacity 0.6s ease,
+                transform 0.6s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item:focus-visible {
+            outline: 3px solid #e67e22;
+            outline-offset: 3px;
         }
 
         .gallery-item img {
@@ -158,6 +238,7 @@
             height: 100%;
             display: block;
             object-fit: cover;
+
             transition:
                 transform 0.35s ease,
                 filter 0.35s ease;
@@ -173,13 +254,15 @@
             position: absolute;
             right: 10px;
             bottom: 8px;
-            color: white;
+            color: #fff;
             font-size: 1.2rem;
             opacity: 0;
             transform: translateY(5px);
+
             transition:
                 opacity 0.3s ease,
                 transform 0.3s ease;
+
             text-shadow: 0 1px 5px rgba(0,0,0,0.5);
         }
 
@@ -193,12 +276,12 @@
         .lightbox {
             position: fixed;
             inset: 0;
-            background-color: rgba(20, 28, 35, 0.94);
             display: none;
             align-items: center;
             justify-content: center;
             z-index: 1000;
             padding: 2rem;
+            background: rgba(20,28,35,0.94);
         }
 
         .lightbox.open {
@@ -217,9 +300,9 @@
         .lightbox-prev,
         .lightbox-next {
             position: absolute;
-            border: none;
-            background-color: rgba(255,255,255,0.12);
-            color: white;
+            border: 0;
+            background: rgba(255,255,255,0.12);
+            color: #fff;
             cursor: pointer;
             transition: background-color 0.2s ease;
         }
@@ -227,7 +310,7 @@
         .lightbox-close:hover,
         .lightbox-prev:hover,
         .lightbox-next:hover {
-            background-color: #e67e22;
+            background: #e67e22;
         }
 
         .lightbox-close {
@@ -260,11 +343,26 @@
         .lightbox-counter {
             position: absolute;
             bottom: 20px;
-            color: white;
-            background-color: rgba(0,0,0,0.4);
+            color: #fff;
+            background: rgba(0,0,0,0.4);
             padding: 0.35rem 0.9rem;
             border-radius: 20px;
             font-size: 0.9rem;
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .gallery-item {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .gallery-item img {
+                transition: none;
+            }
         }
 
         /* FOOTER */
@@ -281,11 +379,18 @@
         @media (max-width: 900px) {
 
             .gallery {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0,1fr));
             }
         }
 
         /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .ayra-story {
+                grid-template-columns: 1fr;
+            }
+        }
 
         @media (max-width: 600px) {
 
@@ -312,8 +417,12 @@
                 padding: 1.2rem;
             }
 
+            .ayra-facts {
+                grid-template-columns: 1fr;
+            }
+
             .gallery {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0,1fr));
                 gap: 8px;
             }
 
@@ -401,27 +510,263 @@
 
 <main>
 
-    <section class="intro">
+    <!-- POZNAJ AYRĘ -->
 
-        <div class="paw">🐾</div>
+    <section class="ayra-card">
 
         <h2
-            data-pl="Poznaj Ayrę"
-            data-en="Meet Ayra">
-            Poznaj Ayrę
+            data-pl="Poznaj Ayrę 🐾"
+            data-en="Meet Ayra 🐾">
+            Poznaj Ayrę 🐾
         </h2>
 
         <p
-            data-pl="Ayra to nasza Jack Russell Terrierka i prawdziwa bohaterka tej strony. Energia, ciekawość świata i typowy terrierowy charakter towarzyszą jej od najmłodszych lat. Tutaj możesz zobaczyć, jak rosła i zmieniała się na przestrzeni czasu."
-            data-en="Ayra is our Jack Russell Terrier and the true star of this website. Energy, curiosity and that unmistakable terrier personality have been with her from the very beginning. Here you can see how she has grown and changed over time.">
+            class="ayra-card-intro"
+            data-pl="Ayra to nasza Jack Russell Terrierka i prawdziwa bohaterka tej strony. Energia, ciekawość świata i typowy terrierowy charakter towarzyszą jej od najmłodszych lat. Najlepiej czuje się w ruchu, ale równie mocno ceni bliskość swoich właścicieli."
+            data-en="Ayra is our Jack Russell Terrier and the true star of this website. Energy, curiosity and that unmistakable terrier personality have been with her from an early age. She is happiest on the move, but she values being close to her owners just as much.">
             Ayra to nasza Jack Russell Terrierka i prawdziwa bohaterka tej strony.
             Energia, ciekawość świata i typowy terrierowy charakter towarzyszą jej
-            od najmłodszych lat. Tutaj możesz zobaczyć, jak rosła i zmieniała się
-            na przestrzeni czasu.
+            od najmłodszych lat. Najlepiej czuje się w ruchu, ale równie mocno ceni
+            bliskość swoich właścicieli.
         </p>
+
+
+        <!-- KARTA AYRY -->
+
+        <div class="ayra-facts">
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🎂</span>
+                <strong
+                    data-pl="Rocznik:"
+                    data-en="Born:">
+                    Rocznik:
+                </strong>
+                2020
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🐕</span>
+                <strong
+                    data-pl="Sierść:"
+                    data-en="Coat:">
+                    Sierść:
+                </strong>
+
+                <span
+                    data-pl="gładka, krótka"
+                    data-en="smooth and short">
+                    gładka, krótka
+                </span>
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🎾</span>
+
+                <strong
+                    data-pl="Ulubiona zabawa:"
+                    data-en="Favourite game:">
+                    Ulubiona zabawa:
+                </strong>
+
+                <span
+                    data-pl="aportowanie"
+                    data-en="fetch">
+                    aportowanie
+                </span>
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🌲</span>
+
+                <strong
+                    data-pl="Ulubiona aktywność:"
+                    data-en="Favourite activity:">
+                    Ulubiona aktywność:
+                </strong>
+
+                <span
+                    data-pl="długie spacery po lesie i bieganie"
+                    data-en="long forest walks and running">
+                    długie spacery po lesie i bieganie
+                </span>
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">☀️</span>
+
+                <strong
+                    data-pl="Relaks:"
+                    data-en="Relaxation:">
+                    Relaks:
+                </strong>
+
+                <span
+                    data-pl="wygrzewanie się na słońcu"
+                    data-en="basking in the sun">
+                    wygrzewanie się na słońcu
+                </span>
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🦸</span>
+
+                <strong
+                    data-pl="Supermoc:"
+                    data-en="Superpower:">
+                    Supermoc:
+                </strong>
+
+                <span
+                    data-pl="żelazny chwyt i niesamowita determinacja"
+                    data-en="an iron grip and incredible determination">
+                    żelazny chwyt i niesamowita determinacja
+                </span>
+            </div>
+
+
+            <div class="ayra-fact">
+                <span class="ayra-fact-icon">🍖</span>
+
+                <strong
+                    data-pl="Słabość:"
+                    data-en="Weakness:">
+                    Słabość:
+                </strong>
+
+                <span
+                    data-pl="jedzenie. Zawsze jedzenie."
+                    data-en="food. Always food.">
+                    jedzenie. Zawsze jedzenie.
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- AYRA W 5 SŁOWACH -->
+
+        <h3
+            class="traits-title"
+            data-pl="Ayra w 5 słowach"
+            data-en="Ayra in 5 words">
+            Ayra w 5 słowach
+        </h3>
+
+
+        <div class="traits">
+
+            <span
+                class="trait"
+                data-pl="⚡ Energetyczna"
+                data-en="⚡ Energetic">
+                ⚡ Energetyczna
+            </span>
+
+            <span
+                class="trait"
+                data-pl="🐾 Uparta"
+                data-en="🐾 Stubborn">
+                🐾 Uparta
+            </span>
+
+            <span
+                class="trait"
+                data-pl="👀 Ciekawska"
+                data-en="👀 Curious">
+                👀 Ciekawska
+            </span>
+
+            <span
+                class="trait"
+                data-pl="🦁 Odważna"
+                data-en="🦁 Brave">
+                🦁 Odważna
+            </span>
+
+            <span
+                class="trait"
+                data-pl="🧠 Inteligentna"
+                data-en="🧠 Intelligent">
+                🧠 Inteligentna
+            </span>
+
+        </div>
+
+
+        <!-- HISTORIE -->
+
+        <div class="ayra-story">
+
+            <article class="story-card">
+
+                <p
+                    data-pl="<strong>🌲 Terier na misji.</strong> Ayra uwielbia długie spacery po lesie i bieganie. Jest szybka i niezwykle wytrwała. Kiedy podejmie interesujący trop, niełatwo ją od niego oderwać. Szuka tak długo, aż osiągnie swój cel."
+                    data-en="<strong>🌲 Terrier on a mission.</strong> Ayra loves long forest walks and running. She is fast and remarkably persistent. Once she picks up an interesting scent, it is hard to distract her. She keeps searching until she reaches her goal.">
+                    <strong>🌲 Terier na misji.</strong>
+                    Ayra uwielbia długie spacery po lesie i bieganie.
+                    Jest szybka i niezwykle wytrwała.
+                    Kiedy podejmie interesujący trop, niełatwo ją od niego oderwać.
+                    Szuka tak długo, aż osiągnie swój cel.
+                </p>
+
+            </article>
+
+
+            <article class="story-card">
+
+                <p
+                    data-pl="<strong>🐗 Mały dzik.</strong> Kopanie to jedna z jej wielkich pasji. Kiedy zaczyna ryć w ziemi w poszukiwaniu czegoś interesującego, Jack Russell na chwilę ustępuje miejsca małemu, niezwykle zdeterminowanemu dzikowi."
+                    data-en="<strong>🐗 Little wild boar.</strong> Digging is one of her great passions. When she starts digging for something interesting, the Jack Russell briefly gives way to a small and remarkably determined wild boar.">
+                    <strong>🐗 Mały dzik.</strong>
+                    Kopanie to jedna z jej wielkich pasji.
+                    Kiedy zaczyna ryć w ziemi w poszukiwaniu czegoś interesującego,
+                    Jack Russell na chwilę ustępuje miejsca małemu,
+                    niezwykle zdeterminowanemu dzikowi.
+                </p>
+
+            </article>
+
+
+            <article class="story-card">
+
+                <p
+                    data-pl="<strong>🐕 Wybredna w psich znajomościach.</strong> Ayra nie przepada za większością innych psów, ale są wyjątki. Szczególne miejsce wśród jej psich znajomych zajmuje owczarek niemiecki sąsiadów."
+                    data-en="<strong>🐕 Selective about canine friends.</strong> Ayra does not particularly enjoy the company of most other dogs, although there are exceptions. A neighbour's German Shepherd holds a special place among her canine friends.">
+                    <strong>🐕 Wybredna w psich znajomościach.</strong>
+                    Ayra nie przepada za większością innych psów,
+                    ale są wyjątki. Szczególne miejsce wśród jej psich znajomych
+                    zajmuje owczarek niemiecki sąsiadów.
+                </p>
+
+            </article>
+
+
+            <article class="story-card">
+
+                <p
+                    data-pl="<strong>❤️ Wrażliwa strona Ayry.</strong> Za ogromną energią i terierowym uporem kryje się bardzo wrażliwy pies. Ayra rozpoznaje emocje swoich właścicieli, potrafi być blisko, kiedy potrzebują wsparcia, i tęskni, gdy jej pan wyjeżdża."
+                    data-en="<strong>❤️ Ayra's sensitive side.</strong> Behind all that energy and terrier determination is a very sensitive dog. Ayra recognises her owners' emotions, stays close when they need support and misses her owner when he is away.">
+                    <strong>❤️ Wrażliwa strona Ayry.</strong>
+                    Za ogromną energią i terierowym uporem kryje się bardzo
+                    wrażliwy pies. Ayra rozpoznaje emocje swoich właścicieli,
+                    potrafi być blisko, kiedy potrzebują wsparcia,
+                    i tęskni, gdy jej pan wyjeżdża.
+                </p>
+
+            </article>
+
+        </div>
 
     </section>
 
+
+    <!-- GALERIA -->
 
     <section>
 
@@ -432,8 +777,8 @@
         </h2>
 
         <p
-            data-pl="Jedna Ayra i mnóstwo wspomnień. Wybierz dowolne zdjęcie, aby zobaczyć je w pełnym rozmiarze."
-            data-en="One Ayra and countless memories. Select any photo to see it in full size.">
+            data-pl="42 zdjęcia, jedna Ayra i mnóstwo wspomnień. Wybierz dowolne zdjęcie, aby zobaczyć je w pełnym rozmiarze."
+            data-en="42 photos, one Ayra and countless memories. Select any photo to see it in full size.">
             42 zdjęcia, jedna Ayra i mnóstwo wspomnień.
             Wybierz dowolne zdjęcie, aby zobaczyć je w pełnym rozmiarze.
         </p>
@@ -455,7 +800,8 @@
     class="lightbox"
     role="dialog"
     aria-modal="true"
-    aria-label="Galeria Ayry">
+    aria-label="Galeria Ayry"
+    aria-hidden="true">
 
     <button
         class="lightbox-close"
@@ -489,7 +835,8 @@
 
     <div
         id="lightbox-counter"
-        class="lightbox-counter">
+        class="lightbox-counter"
+        aria-live="polite">
     </div>
 
 </div>
@@ -511,33 +858,156 @@
     const numberOfPhotos = 42;
 
     let currentPhoto = 1;
+    let lastFocusedElement = null;
 
 
     /* GENEROWANIE GALERII */
 
     function createGallery() {
 
-        const gallery = document.getElementById('gallery');
+        const gallery =
+            document.getElementById('gallery');
+
 
         for (let i = 1; i <= numberOfPhotos; i++) {
 
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
+            const item =
+                document.createElement('button');
 
-            const image = document.createElement('img');
+            item.className =
+                'gallery-item';
 
-            image.src = i + '.jpeg';
-            image.alt = 'Ayra - zdjęcie ' + i;
-            image.loading = 'lazy';
+            item.type =
+                'button';
+
+            item.setAttribute(
+                'aria-label',
+                'Otwórz zdjęcie Ayry ' + i
+            );
+
+
+            const image =
+                document.createElement('img');
+
+
+            image.src =
+                i + '.jpeg';
+
+            image.alt =
+                'Ayra - zdjęcie ' + i;
+
+            image.loading =
+                'lazy';
+
 
             item.appendChild(image);
 
-            item.addEventListener('click', function () {
-                openLightbox(i);
-            });
+
+            item.addEventListener(
+                'click',
+                () => openLightbox(i)
+            );
+
 
             gallery.appendChild(item);
+
         }
+
+    }
+
+
+    /* ANIMACJA GALERII */
+
+    function setupGalleryAnimation() {
+
+        const galleryItems =
+            document.querySelectorAll(
+                '.gallery-item'
+            );
+
+
+        /*
+         * Jeżeli użytkownik ograniczył animacje
+         * w systemie, pokazujemy zdjęcia od razu.
+         */
+
+        if (
+            window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches
+        ) {
+
+            galleryItems.forEach(item => {
+
+                item.classList.add('visible');
+
+            });
+
+            return;
+
+        }
+
+
+        /*
+         * IntersectionObserver wykrywa moment,
+         * w którym zdjęcie pojawia się na ekranie.
+         */
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            const item =
+                                entry.target;
+
+                            const index =
+                                Array.from(
+                                    galleryItems
+                                ).indexOf(item);
+
+
+                            /*
+                             * Kolejne zdjęcia pojawiają
+                             * się z delikatnym opóźnieniem.
+                             */
+
+                            setTimeout(
+                                () => {
+
+                                    item.classList.add(
+                                        'visible'
+                                    );
+
+                                },
+                                (index % 8) * 80
+                            );
+
+
+                            observer.unobserve(
+                                item
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.1
+                }
+            );
+
+
+        galleryItems.forEach(item => {
+
+            observer.observe(item);
+
+        });
+
     }
 
 
@@ -545,130 +1015,218 @@
 
     function openLightbox(photoNumber) {
 
-        currentPhoto = photoNumber;
+        currentPhoto =
+            photoNumber;
+
+
+        lastFocusedElement =
+            document.activeElement;
+
 
         updateLightbox();
 
-        document
-            .getElementById('lightbox')
-            .classList.add('open');
 
-        document.body.style.overflow = 'hidden';
+        const lightbox =
+            document.getElementById(
+                'lightbox'
+            );
+
+
+        lightbox.classList.add(
+            'open'
+        );
+
+
+        lightbox.setAttribute(
+            'aria-hidden',
+            'false'
+        );
+
+
+        document.body.style.overflow =
+            'hidden';
+
+
+        lightbox
+            .querySelector(
+                '.lightbox-close'
+            )
+            .focus();
+
     }
 
 
     function closeLightbox() {
 
-        document
-            .getElementById('lightbox')
-            .classList.remove('open');
+        const lightbox =
+            document.getElementById(
+                'lightbox'
+            );
 
-        document.body.style.overflow = '';
+
+        lightbox.classList.remove(
+            'open'
+        );
+
+
+        lightbox.setAttribute(
+            'aria-hidden',
+            'true'
+        );
+
+
+        document.body.style.overflow =
+            '';
+
+
+        if (lastFocusedElement) {
+
+            lastFocusedElement.focus();
+
+        }
+
     }
 
 
     function nextPhoto() {
 
-        currentPhoto++;
+        currentPhoto =
+            currentPhoto >= numberOfPhotos
+                ? 1
+                : currentPhoto + 1;
 
-        if (currentPhoto > numberOfPhotos) {
-            currentPhoto = 1;
-        }
 
         updateLightbox();
+
     }
 
 
     function previousPhoto() {
 
-        currentPhoto--;
+        currentPhoto =
+            currentPhoto <= 1
+                ? numberOfPhotos
+                : currentPhoto - 1;
 
-        if (currentPhoto < 1) {
-            currentPhoto = numberOfPhotos;
-        }
 
         updateLightbox();
+
     }
 
 
     function updateLightbox() {
 
-        const image =
-            document.getElementById('lightbox-image');
+        document
+            .getElementById(
+                'lightbox-image'
+            )
+            .src =
+            currentPhoto + '.jpeg';
 
-        image.src = currentPhoto + '.jpeg';
 
         document
-            .getElementById('lightbox-counter')
+            .getElementById(
+                'lightbox-counter'
+            )
             .textContent =
-            currentPhoto + ' / ' + numberOfPhotos;
+            currentPhoto +
+            ' / ' +
+            numberOfPhotos;
+
     }
 
 
     /* KLAWIATURA */
 
-    document.addEventListener('keydown', function (event) {
+    document.addEventListener(
+        'keydown',
+        event => {
 
-        const lightbox =
-            document.getElementById('lightbox');
+            const lightbox =
+                document.getElementById(
+                    'lightbox'
+                );
 
-        if (!lightbox.classList.contains('open')) {
-            return;
+
+            if (
+                !lightbox.classList.contains(
+                    'open'
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            if (event.key === 'Escape') {
+
+                closeLightbox();
+
+            }
+
+
+            if (event.key === 'ArrowRight') {
+
+                nextPhoto();
+
+            }
+
+
+            if (event.key === 'ArrowLeft') {
+
+                previousPhoto();
+
+            }
+
         }
-
-        if (event.key === 'Escape') {
-            closeLightbox();
-        }
-
-        if (event.key === 'ArrowRight') {
-            nextPhoto();
-        }
-
-        if (event.key === 'ArrowLeft') {
-            previousPhoto();
-        }
-    });
+    );
 
 
-    /* KLIKNIĘCIE TŁA LIGHTBOX */
+    /* KLIKNIĘCIE TŁA */
 
     document
         .getElementById('lightbox')
-        .addEventListener('click', function (event) {
+        .addEventListener(
+            'click',
+            function (event) {
 
-            if (event.target === this) {
-                closeLightbox();
+                if (event.target === this) {
+
+                    closeLightbox();
+
+                }
+
             }
+        );
 
-        });
 
-
-    /* JĘZYK */
+    /* ZMIANA JĘZYKA */
 
     function setLanguage(language) {
 
-        const elements =
-            document.querySelectorAll('[data-pl][data-en]');
+        document
+            .querySelectorAll(
+                '[data-pl][data-en]'
+            )
+            .forEach(element => {
 
-        elements.forEach(element => {
-            element.innerHTML = element.dataset[language];
-        });
+                element.innerHTML =
+                    element.dataset[
+                        language
+                    ];
+
+            });
 
 
-        document.documentElement.lang = language;
+        document.documentElement.lang =
+            language;
 
 
-        if (language === 'pl') {
-
-            document.title =
-                'Ayra – Jack Russell Terrier';
-
-        } else {
-
-            document.title =
-                'Meet Ayra – Jack Russell Terrier';
-
-        }
+        document.title =
+            language === 'pl'
+                ? 'Ayra – Jack Russell Terrier'
+                : 'Meet Ayra – Jack Russell Terrier';
 
 
         document
@@ -677,6 +1235,7 @@
                 'active',
                 language === 'pl'
             );
+
 
         document
             .getElementById('btn-en')
@@ -693,11 +1252,68 @@
                 language === 'pl'
             );
 
+
         document
             .getElementById('btn-en')
             .setAttribute(
                 'aria-pressed',
                 language === 'en'
+            );
+
+
+        document
+            .querySelector(
+                '.lightbox-close'
+            )
+            .setAttribute(
+                'aria-label',
+                language === 'pl'
+                    ? 'Zamknij'
+                    : 'Close'
+            );
+
+
+        document
+            .querySelector(
+                '.lightbox-prev'
+            )
+            .setAttribute(
+                'aria-label',
+                language === 'pl'
+                    ? 'Poprzednie zdjęcie'
+                    : 'Previous photo'
+            );
+
+
+        document
+            .querySelector(
+                '.lightbox-next'
+            )
+            .setAttribute(
+                'aria-label',
+                language === 'pl'
+                    ? 'Następne zdjęcie'
+                    : 'Next photo'
+            );
+
+
+        document
+            .querySelectorAll(
+                '.gallery-item'
+            )
+            .forEach(
+                (item, index) => {
+
+                    item.setAttribute(
+                        'aria-label',
+                        language === 'pl'
+                            ? 'Otwórz zdjęcie Ayry ' +
+                              (index + 1)
+                            : 'Open Ayra photo ' +
+                              (index + 1)
+                    );
+
+                }
             );
 
 
@@ -705,6 +1321,7 @@
             'language',
             language
         );
+
     }
 
 
@@ -712,20 +1329,22 @@
 
     createGallery();
 
+    setupGalleryAnimation();
+
 
     const savedLanguage =
-        localStorage.getItem('language');
+        localStorage.getItem(
+            'language'
+        );
 
-    if (
-        savedLanguage === 'pl' ||
+
+    setLanguage(
         savedLanguage === 'en'
-    ) {
-
-        setLanguage(savedLanguage);
-    }
+            ? 'en'
+            : 'pl'
+    );
 
 </script>
 
 </body>
-
 </html>
