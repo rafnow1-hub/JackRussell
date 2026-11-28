@@ -35,7 +35,7 @@
             font-size: 1.1rem;
         }
 
-        /* Przełącznik języka */
+        /* PRZEŁĄCZNIK JĘZYKA */
 
         .language-switcher {
             position: absolute;
@@ -66,6 +66,8 @@
             border-color: #e67e22;
         }
 
+        /* MAIN */
+
         main {
             max-width: 850px;
             margin: 2rem auto;
@@ -80,36 +82,67 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
+        /* ZDJĘCIE AYRY */
+
         .hero-photo {
             width: 100%;
             max-height: 450px;
             object-fit: cover;
             border-radius: 8px;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0;
             display: block;
         }
+
+        /* GŁÓWNY PRZYCISK AYRY */
+
         .ayra-link {
-    display: block;
-    text-decoration: none;
-    color: #d35400;
-    font-weight: 600;
-    transition: color 0.2s ease;
-}
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
 
-.ayra-link:hover {
-    color: #e67e22;
-    text-decoration: underline;
-}
+            width: fit-content;
+            margin: 1.2rem auto 1.8rem;
+            padding: 0.8rem 1.5rem;
 
+            background-color: #e67e22;
+            color: #fff;
 
-        .photo-caption {
-            text-align: center;
-            color: #777;
-            font-size: 0.9rem;
-            font-style: italic;
-            margin-top: 0;
-            margin-bottom: 1.5rem;
+            border-radius: 25px;
+
+            text-decoration: none;
+            font-style: normal;
+            font-size: 1.05rem;
+            font-weight: 700;
+
+            box-shadow: 0 4px 10px rgba(230,126,34,0.25);
+
+            transition:
+                background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
         }
+
+        .ayra-link:hover {
+            background-color: #d35400;
+            color: #fff;
+            text-decoration: none;
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 6px 14px rgba(211,84,0,0.3);
+        }
+
+        .ayra-link:active {
+            transform: translateY(0);
+        }
+
+        .ayra-link:focus-visible {
+            outline: 3px solid #2c3e50;
+            outline-offset: 3px;
+        }
+
+        /* NAGŁÓWKI */
 
         h2 {
             color: #d35400;
@@ -118,6 +151,8 @@
             margin-top: 0;
         }
 
+        /* LISTY */
+
         ul {
             padding-left: 1.2rem;
         }
@@ -125,6 +160,8 @@
         li {
             margin-bottom: 0.5rem;
         }
+
+        /* BADGE */
 
         .badge {
             display: inline-block;
@@ -137,6 +174,8 @@
             margin-bottom: 0.4rem;
         }
 
+        /* FOOTER */
+
         footer {
             text-align: center;
             padding: 1.5rem;
@@ -144,7 +183,7 @@
             font-size: 0.9rem;
         }
 
-        /* Widok mobilny */
+        /* WIDOK MOBILNY */
 
         @media (max-width: 600px) {
 
@@ -168,9 +207,17 @@
             section {
                 padding: 1.4rem;
             }
+
+            .ayra-link {
+                width: 100%;
+                max-width: 280px;
+                padding: 0.85rem 1.2rem;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
+
 
 <body>
 
@@ -197,7 +244,9 @@
 
     </div>
 
+
     <h1>Jack Russell Terrier</h1>
+
 
     <p
         data-pl="Wielki charakter w małym ciele"
@@ -219,13 +268,17 @@
             alt="Ayra – Jack Russell Terrier"
             class="hero-photo">
 
-<a
-    href="ayra.html"
-    class="photo-caption ayra-link"
-    data-pl="Poznaj Ayrę 🐾 →"
-    data-en="Meet Ayra 🐾 →">
-    Poznaj Ayrę 🐾 →
-</a>
+
+        <!-- GŁÓWNE CTA -->
+
+        <a
+            href="ayra.html"
+            class="ayra-link"
+            data-pl="🐾 Poznaj Ayrę →"
+            data-en="🐾 Meet Ayra →">
+            🐾 Poznaj Ayrę →
+        </a>
+
 
         <h2
             data-pl="O rasie"
@@ -233,13 +286,17 @@
             O rasie
         </h2>
 
+
         <p
             data-pl="Jack Russell Terrier to niewielki, niezwykle zwinny pies myśliwski wywodzący się z Anglii. Rasa powstała w XIX wieku dzięki pastorowi Johnowi Russellowi, który hodował psy idealne do polowań na lisy."
             data-en="The Jack Russell Terrier is a small, extremely agile hunting dog originating from England. The breed was developed in the 19th century by Reverend John Russell, who bred dogs well suited to fox hunting.">
+
             Jack Russell Terrier to niewielki, niezwykle zwinny pies myśliwski
             wywodzący się z Anglii. Rasa powstała w XIX wieku dzięki pastorowi
             Johnowi Russellowi, który hodował psy idealne do polowań na lisy.
+
         </p>
+
 
         <div>
 
@@ -286,30 +343,39 @@
             Charakter i temperament
         </h2>
 
+
         <ul>
 
             <li
                 data-pl="<strong>Niespożyta energia:</strong> To pies stworzony do ruchu, długich spacerów, biegania i psich sportów (np. agility)."
                 data-en="<strong>Endless energy:</strong> This dog loves movement, long walks, running and dog sports such as agility.">
+
                 <strong>Niespożyta energia:</strong>
                 To pies stworzony do ruchu, długich spacerów,
                 biegania i psich sportów (np. agility).
+
             </li>
+
 
             <li
                 data-pl="<strong>Wysoka inteligencja:</strong> Szybko się uczy, ale wymaga konsekwentnego wychowania i stymulacji umysłowej (zabawki węchowe, sztuczki)."
                 data-en="<strong>High intelligence:</strong> Jack Russells learn quickly but need consistent training and plenty of mental stimulation, such as scent games and tricks.">
+
                 <strong>Wysoka inteligencja:</strong>
                 Szybko się uczy, ale wymaga konsekwentnego wychowania
                 i stymulacji umysłowej (zabawki węchowe, sztuczki).
+
             </li>
+
 
             <li
                 data-pl="<strong>Odwaga i czujność:</strong> Jako terier jest pewny siebie, odważny i bardzo przywiązany do swojego opiekuna."
                 data-en="<strong>Courage and alertness:</strong> As a terrier, the Jack Russell is confident, courageous and strongly attached to its owner.">
+
                 <strong>Odwaga i czujność:</strong>
                 Jako terier jest pewny siebie, odważny i bardzo
                 przywiązany do swojego opiekuna.
+
             </li>
 
         </ul>
@@ -327,13 +393,18 @@
             Pielęgnacja i rodzaje sierści
         </h2>
 
+
         <p
             data-pl="Występują trzy odmiany szaty: <strong>gładkowłosa, szorstkowłosa oraz złamana (broken)</strong>. Sierść jest łatwa w utrzymaniu – wymaga regularnego wyczesywania, a w przypadku odmian szorstkowłosych także okresowego trymowania."
             data-en="There are three coat types: <strong>smooth, rough and broken</strong>. The coat is relatively easy to maintain and requires regular brushing. Rough-coated Jack Russells may also require periodic hand stripping.">
+
             Występują trzy odmiany szaty:
-            <strong>gładkowłosa, szorstkowłosa oraz złamana (broken)</strong>.
+            <strong>
+                gładkowłosa, szorstkowłosa oraz złamana (broken)
+            </strong>.
             Sierść jest łatwa w utrzymaniu – wymaga regularnego wyczesywania,
             a w przypadku odmian szorstkowłosych także okresowego trymowania.
+
         </p>
 
     </section>
@@ -346,7 +417,11 @@
     <p
         data-pl="Strona o rasie Jack Russell Terrier • Autor: Rafał Nowak • Zdjęcia: Martyna Nowak"
         data-en="A website about the Jack Russell Terrier • Author: Rafał Nowak • Photos: Martyna Nowak">
-        Strona o rasie Jack Russell Terrier • Autor: Rafał Nowak • Zdjęcia: Martyna Nowak
+
+        Strona o rasie Jack Russell Terrier
+        • Autor: Rafał Nowak
+        • Zdjęcia: Martyna Nowak
+
     </p>
 
 </footer>
@@ -356,51 +431,100 @@
 
     function setLanguage(language) {
 
-        const elements = document.querySelectorAll('[data-pl][data-en]');
+        const elements =
+            document.querySelectorAll(
+                '[data-pl][data-en]'
+            );
+
 
         elements.forEach(element => {
-            element.innerHTML = element.dataset[language];
+
+            element.innerHTML =
+                element.dataset[language];
+
         });
 
-        // Zmiana języka dokumentu
-        document.documentElement.lang = language;
 
-        // Zmiana tytułu karty przeglądarki
+        /* JĘZYK DOKUMENTU */
+
+        document.documentElement.lang =
+            language;
+
+
+        /* TYTUŁ KARTY */
+
         if (language === 'pl') {
-            document.title = 'Jack Russell Terrier – Kompendium Rasy';
+
+            document.title =
+                'Jack Russell Terrier – Kompendium Rasy';
+
         } else {
-            document.title = 'Jack Russell Terrier – Breed Guide';
+
+            document.title =
+                'Jack Russell Terrier – Breed Guide';
+
         }
 
-        // Stan przycisków PL / EN
+
+        /* PRZYCISKI PL / EN */
+
         document
             .getElementById('btn-pl')
-            .classList.toggle('active', language === 'pl');
+            .classList.toggle(
+                'active',
+                language === 'pl'
+            );
+
 
         document
             .getElementById('btn-en')
-            .classList.toggle('active', language === 'en');
+            .classList.toggle(
+                'active',
+                language === 'en'
+            );
 
-        // Dostępność
+
+        /* DOSTĘPNOŚĆ */
+
         document
             .getElementById('btn-pl')
-            .setAttribute('aria-pressed', language === 'pl');
+            .setAttribute(
+                'aria-pressed',
+                language === 'pl'
+            );
+
 
         document
             .getElementById('btn-en')
-            .setAttribute('aria-pressed', language === 'en');
+            .setAttribute(
+                'aria-pressed',
+                language === 'en'
+            );
 
-        // Zapamiętanie języka
-        localStorage.setItem('language', language);
+
+        /* ZAPAMIĘTANIE JĘZYKA */
+
+        localStorage.setItem(
+            'language',
+            language
+        );
+
     }
 
 
-    // Przywrócenie języka z poprzedniej wizyty
-    const savedLanguage = localStorage.getItem('language');
+    /* START STRONY */
 
-    if (savedLanguage === 'pl' || savedLanguage === 'en') {
-        setLanguage(savedLanguage);
-    }
+    const savedLanguage =
+        localStorage.getItem(
+            'language'
+        );
+
+
+    setLanguage(
+        savedLanguage === 'en'
+            ? 'en'
+            : 'pl'
+    );
 
 </script>
 
