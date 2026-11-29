@@ -466,3 +466,78 @@
         .video-icon-link:hover {
             transform: scale(1.25);
         }
+/* AYRA KONTRA STEREOTYPOWY JACK RUSSELL */
+
+.ayra-vs {
+    background: linear-gradient(135deg, #fffaf3, #ffffff);
+}
+
+.ayra-vs-intro {
+    max-width: 800px;
+    margin: 0 auto 1.8rem;
+    text-align: center;
+    color: #555;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.ayra-ratings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ayra-rating {
+    background: #f9f7f2;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #e67e22;
+}
+
+.rating-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.rating-name {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.rating-stars {
+    color: #e67e22;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.rating-description {
+    color: #666;
+    font-size: 0.92rem;
+}
+
+.ayra-verdict {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+    background: #2c3e50;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+
+    .ayra-ratings {
+        grid-template-columns: 1fr;
+    }
+
+    .rating-header {
+        align-items: flex-start;
+    }
+}
