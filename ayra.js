@@ -1,9 +1,7 @@
-
+ /* javascript for ayra.html */
 const numberOfPhotos = 50;
-
-    let currentPhoto = 1;
-    let lastFocusedElement = null;
-
+let currentPhoto = 1;
+let lastFocusedElement = null;
 
     /* GENEROWANIE GALERII */
 
