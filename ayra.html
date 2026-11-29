@@ -868,7 +868,6 @@
         const gallery =
             document.getElementById('gallery');
 
-
         for (let i = 1; i <= numberOfPhotos; i++) {
 
             const item =
@@ -885,13 +884,8 @@
                 'Otwórz zdjęcie Ayry ' + i
             );
 
-
-            const image =
-                document.createElement('img');
-
-
-            image.src =
-                i + '.jpeg';
+            const image = document.createElement('img');
+            image.src = 'photos/' + i + '.jpeg'; // new folder
 
             image.alt =
                 'Ayra - zdjęcie ' + i;
@@ -899,15 +893,12 @@
             image.loading =
                 'lazy';
 
-
             item.appendChild(image);
-
 
             item.addEventListener(
                 'click',
                 () => openLightbox(i)
             );
-
 
             gallery.appendChild(item);
 
