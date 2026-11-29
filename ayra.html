@@ -869,7 +869,15 @@
     </p>
 
 </footer>
-
+    <!-- OKNO WIDEO (LIGHTBOX) -->
+    <div id="video-modal" class="lightbox" onclick="closeVideoModal(event)">
+        <button type="button" class="lightbox-close" onclick="closeVideoModal(event)" aria-label="Zamknij wideo">&times;</button>
+        <video id="modal-video-player" class="lightbox-image" controls playsinline>
+            <source src="media/ayra-dzik.mov" type="video/mp4">
+            <source src="media/ayra-dzik.mov" type="video/quicktime">
+            Twoja przeglądarka nie obsługuje odtwarzania tego formatu wideo.
+        </video>
+    </div>
 
 <script>
 
@@ -1353,6 +1361,31 @@
             : 'pl'
     );
 
+/* Video */
+            function openVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            modal.classList.add('open');
+            player.play();
+        }
+
+        function closeVideoModal(event) {
+            // Zamyka tylko po kliknięciu w tło lub przycisk X (nie w sam film)
+            if (event && event.target.id === 'modal-video-player') return;
+
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('modal-video-player');
+            player.pause();
+            player.currentTime = 0;
+            modal.classList.remove('open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+    
 </script>
 
 </body>
