@@ -1,30 +1,22 @@
- /* javascript for ayra.html */
+/* javascript for ayra.html */
 const numberOfPhotos = 50;
 let currentPhoto = 1;
 let lastFocusedElement = null;
-
     /* GENEROWANIE GALERII */
     function createGallery() {
         const gallery = document.getElementById('gallery');
         for (let i = 1; i <= numberOfPhotos; i++) {
-            const item =
-                document.createElement('button');
-
-            item.className =
-                'gallery-item';
-            item.type =
-                'button';
+            const item = document.createElement('button');
+            item.className = 'gallery-item';
+            item.type = 'button';
             item.setAttribute(
                 'aria-label',
                 'Otwórz zdjęcie Ayry ' + i
             );
             const image = document.createElement('img');
             image.src = 'media/' + i + '.jpeg'; // new folder
-
-            image.alt =
-                'Ayra - zdjęcie ' + i;
-            image.loading =
-                'lazy';
+            image.alt = 'Ayra - zdjęcie ' + i;
+            image.loading = 'lazy';
             item.appendChild(image);
             item.addEventListener(
                 'click',
@@ -281,7 +273,6 @@ let lastFocusedElement = null;
             )
             .forEach(
                 (item, index) => {
-
                     item.setAttribute(
                         'aria-label',
                         language === 'pl'
@@ -310,7 +301,7 @@ let lastFocusedElement = null;
             : 'pl'
     );
 /* Video */
-            function openVideoModal() {
+        function openVideoModal() {
             const modal = document.getElementById('video-modal');
             const player = document.getElementById('modal-video-player');
             modal.classList.add('open');
@@ -319,7 +310,6 @@ let lastFocusedElement = null;
         function closeVideoModal(event) {
             // Zamyka tylko po kliknięciu w tło lub przycisk X (nie w sam film)
             if (event && event.target.id === 'modal-video-player') return;
-
             const modal = document.getElementById('video-modal');
             const player = document.getElementById('modal-video-player');
             player.pause();
