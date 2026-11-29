@@ -321,4 +321,117 @@ let lastFocusedElement = null;
                 closeVideoModal();
             }
         });
-  
+  /* ANIMACJE ELEMENTÓW STRONY */
+
+function setupContentAnimations() {
+
+    const animatedElements =
+        document.querySelectorAll(
+            '.ayra-fact, .trait, .story-card, .ayra-rating, .ayra-verdict'
+        );
+
+
+    if (
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) {
+
+        animatedElements.forEach(element => {
+            element.classList.add('visible');
+        });
+
+        return;
+    }
+
+
+    animatedElements.forEach(element => {
+        element.classList.add('reveal');
+    });
+
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+
+                    const element =
+                        entry.target;
+
+
+                    let siblings = [];
+
+
+                    if (
+                        element.classList.contains('ayra-fact')
+                    ) {
+
+                        siblings =
+                            [...document.querySelectorAll('.ayra-fact')];
+
+                    } else if (
+                        element.classList.contains('trait')
+                    ) {
+
+                        siblings =
+                            [...document.querySelectorAll('.trait')];
+
+                    } else if (
+                        element.classList.contains('story-card')
+                    ) {
+
+                        siblings =
+                            [...document.querySelectorAll('.story-card')];
+
+                    } else if (
+                        element.classList.contains('ayra-rating')
+                    ) {
+
+                        siblings =
+                            [...document.querySelectorAll('.ayra-rating')];
+
+                    }
+
+
+                    const index =
+                        siblings.indexOf(element);
+
+
+                    const delay =
+                        index >= 0
+                            ? (index % 4) * 90
+                            : 0;
+
+
+                    setTimeout(() => {
+
+                        element.classList.add('visible');
+
+                    }, delay);
+
+
+                    observer.unobserve(element);
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    animatedElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+}
+
