@@ -541,3 +541,68 @@
         align-items: flex-start;
     }
 }
+
+/* ANIMOWANE POJAWIANIE ELEMENTÓW */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Delikatny efekt po najechaniu */
+
+.ayra-fact,
+.story-card,
+.ayra-rating,
+.trait {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ayra-fact:hover,
+.story-card:hover,
+.ayra-rating:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.08);
+}
+
+.trait:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Ograniczenie animacji zgodnie z ustawieniem systemowym */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .ayra-fact,
+    .story-card,
+    .ayra-rating,
+    .trait {
+        transition: none;
+    }
+
+    .ayra-fact:hover,
+    .story-card:hover,
+    .ayra-rating:hover,
+    .trait:hover {
+        transform: none;
+    }
+}
