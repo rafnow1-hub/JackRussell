@@ -606,3 +606,29 @@
         transform: none;
     }
 }
+.story-photo {
+    display: block;
+    margin: 1rem 0 0 auto;
+    padding: 0.35rem 0.55rem;
+
+    background: transparent;
+    border: 1px solid #e67e22;
+    border-radius: 8px;
+
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.story-photo:hover {
+    background-color: #fff3e8;
+    transform: scale(1.08);
+}
+
+.story-photo:focus-visible {
+    outline: 3px solid #e67e22;
+    outline-offset: 2px;
+}
