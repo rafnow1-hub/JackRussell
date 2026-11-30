@@ -613,7 +613,7 @@
     align-items: center;
     justify-content: center;
 
-    margin-top: 1rem;
+    margin: 0;
     padding: 0;
 
     background: transparent;
@@ -643,11 +643,9 @@
     border-radius: 4px;
 }
 
-/* Wspólne położenie przycisku */
-
 .story-media-row {
     display: flex;
     justify-content: flex-end;
-    margin-top: 0.8rem;
+    align-items: center;
+    margin-top: 0.25rem;
 }
-
