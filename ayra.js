@@ -291,6 +291,7 @@ let lastFocusedElement = null;
     /* START STRONY */
     createGallery();
     setupGalleryAnimation();
+    setupContentAnimations();
     const savedLanguage =
         localStorage.getItem(
             'language'
