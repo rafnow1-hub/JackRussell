@@ -443,12 +443,16 @@ function openStoryPhoto(fileName) {
     const image =
         document.getElementById('lightbox-image');
 
+    const counter =
+        document.getElementById('lightbox-counter');
+
     image.src = fileName;
     image.alt = 'Ayra - Terier na misji';
+
+    counter.style.display = 'none';
 
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
 
     document.body.style.overflow = 'hidden';
 }
-
