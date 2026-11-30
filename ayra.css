@@ -606,29 +606,48 @@
         transform: none;
     }
 }
-.story-photo {
-    display: block;
-    margin: 1rem 0 0 auto;
-    padding: 0.35rem 0.55rem;
+/* PRZYCISKI MULTIMEDIÓW W HISTORIACH */
+
+.story-media {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 1rem;
+    padding: 0;
 
     background: transparent;
-    border: 1px solid #e67e22;
-    border-radius: 8px;
+    border: none;
 
-    font-size: 1.25rem;
+    font-size: 1.6rem;
+    line-height: 1;
+
     cursor: pointer;
 
     transition:
         transform 0.2s ease,
-        background-color 0.2s ease;
+        opacity 0.2s ease;
 }
 
-.story-photo:hover {
-    background-color: #fff3e8;
-    transform: scale(1.08);
+.story-media:hover {
+    transform: scale(1.15);
 }
 
-.story-photo:focus-visible {
-    outline: 3px solid #e67e22;
-    outline-offset: 2px;
+.story-media:active {
+    transform: scale(1.05);
 }
+
+.story-media:focus-visible {
+    outline: 2px solid #e67e22;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Wspólne położenie przycisku */
+
+.story-media-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.8rem;
+}
+
