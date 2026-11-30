@@ -435,4 +435,20 @@ function setupContentAnimations() {
     });
 
 }
+function openStoryPhoto(fileName) {
+
+    const lightbox =
+        document.getElementById('lightbox');
+
+    const image =
+        document.getElementById('lightbox-image');
+
+    image.src = fileName;
+    image.alt = 'Ayra - Terier na misji';
+
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+
+    document.body.style.overflow = 'hidden';
+}
 
