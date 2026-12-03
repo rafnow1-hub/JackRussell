@@ -362,12 +362,110 @@
 
         /* FOOTER */
 
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            color: #777;
-            font-size: 0.9rem;
-        }
+.site-footer {
+    margin-top: 2rem;
+    padding: 2.5rem 1.5rem 2rem;
+
+    background: #2c3e50;
+    color: #fff;
+
+    text-align: center;
+}
+
+.footer-brand {
+    margin-bottom: 1.3rem;
+}
+
+.footer-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.footer-tagline {
+    margin-top: 0.25rem;
+
+    color: #e67e22;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+
+/* LINKI */
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    margin: 1.2rem 0;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0.45rem 0.9rem;
+
+    color: #fff;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.footer-links a:hover {
+    background: #e67e22;
+    border-color: #e67e22;
+
+    transform: translateY(-2px);
+}
+
+
+/* LINIA */
+
+.footer-divider {
+    width: 70px;
+    height: 2px;
+
+    margin: 1.5rem auto;
+
+    background: #e67e22;
+
+    border-radius: 2px;
+}
+
+
+/* AUTORZY */
+
+.footer-credits {
+    margin: 0;
+
+    color: rgba(255,255,255,0.75);
+
+    font-size: 0.85rem;
+}
+
+.footer-copyright {
+    margin: 0.35rem 0 0;
+
+    color: rgba(255,255,255,0.5);
+
+    font-size: 0.78rem;
+}
+
+ 
 
         /* TABLET */
 
