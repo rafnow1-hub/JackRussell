@@ -337,4 +337,53 @@
         gap: 0.6rem;
     }
 }
+/* ========================================
+   CIEKAWOSTKI
+   ======================================== */
+
+.fun-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.fun-fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+
+    padding: 1rem;
+
+    background: #f9f7f2;
+
+    border-radius: 8px;
+    border-left: 4px solid #e67e22;
+}
+
+.fun-fact-icon {
+    flex-shrink: 0;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.fun-fact strong {
+    color: #2c3e50;
+}
+
+.fun-fact p {
+    margin: 0.35rem 0 0;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .fun-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
 
