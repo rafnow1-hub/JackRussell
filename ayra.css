@@ -1,5 +1,4 @@
 /* style for ayra.html */
-
 /* common rules for all */
 * {
             box-sizing: border-box;
@@ -14,7 +13,6 @@
         }
 
         /* HEADER */
-
         header {
             background: #2c3e50;
             color: #fff;
