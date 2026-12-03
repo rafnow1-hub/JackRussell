@@ -397,19 +397,17 @@
 
 .movie-fact-image {
     display: block;
-
     width: 100%;
-    max-width: 700px;
-    max-height: 360px;
+    max-width: 450px;
+    height: auto;
 
     margin: 1rem auto 0;
-
-    object-fit: cover;
 
     border-radius: 8px;
 
     box-shadow:
         0 3px 10px rgba(0,0,0,0.10);
 }
+
 
 
