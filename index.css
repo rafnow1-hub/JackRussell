@@ -385,5 +385,31 @@
         grid-template-columns: 1fr;
     }
 }
+/* FILMOWA CIEKAWOSTKA */
+
+.fun-fact-movie {
+    grid-column: 1 / -1;
+}
+
+.fun-fact-content {
+    width: 100%;
+}
+
+.movie-fact-image {
+    display: block;
+
+    width: 100%;
+    max-width: 700px;
+    max-height: 360px;
+
+    margin: 1rem auto 0;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.10);
+}
 
 
