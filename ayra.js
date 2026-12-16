@@ -88,28 +88,34 @@ let lastFocusedElement = null;
     }
     /* LIGHTBOX */
     function openLightbox(photoNumber) {
-        currentPhoto = photoNumber;
-        lastFocusedElement = document.activeElement;
-        updateLightbox();
-        const lightbox =
-            document.getElementById(
-                'lightbox'
-            );
-        lightbox.classList.add(
-            'open'
-        );
-        lightbox.setAttribute(
-            'aria-hidden',
-            'false'
-        );
-        document.body.style.overflow =
-            'hidden';
-        lightbox
-            .querySelector(
-                '.lightbox-close'
-            )
-            .focus();
-    }
+
+    currentPhoto = photoNumber;
+
+    lastFocusedElement = document.activeElement;
+
+    document
+        .getElementById('lightbox-counter')
+        .style.display = '';
+
+    updateLightbox();
+
+    const lightbox =
+        document.getElementById('lightbox');
+
+    lightbox.classList.add('open');
+
+    lightbox.setAttribute(
+        'aria-hidden',
+        'false'
+    );
+
+    document.body.style.overflow = 'hidden';
+
+    lightbox
+        .querySelector('.lightbox-close')
+        .focus();
+}
+
     function closeLightbox() {
         const lightbox =
             document.getElementById(
